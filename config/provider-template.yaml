@@ -1,0 +1,74 @@
+# Provider Integration Configuration Template
+#
+# Use this template to plan your provider integration before writing code.
+# Fill in the values from the provider's documentation.
+
+provider:
+  # Provider key (lowercase, hyphenated)
+  name: "my-provider"
+  # Human-readable display name
+  display_name: "My Provider"
+  # Base API URL
+  base_url: "https://api.my-provider.com/"
+  # Authentication method: api-key | oauth | aws-signature | service_account
+  auth: "api-key"
+  # URL to pricing documentation
+  pricing_page: "https://my-provider.com/pricing"
+  # URL to model documentation
+  model_page: "https://docs.my-provider.com/models"
+
+models:
+  # Define each model the provider offers
+  - id: "my-model-v1"
+    name: "My Model V1"
+    description: "General-purpose text generation model"
+    context_length: 128000
+    max_output_tokens: 8192
+    modality:
+      inputs: ["text"]
+      outputs: ["text"]
+    tokenizer: "GPT"
+
+  - id: "my-model-v1-vision"
+    name: "My Model V1 Vision"
+    description: "Multimodal model with image understanding"
+    context_length: 128000
+    max_output_tokens: 8192
+    modality:
+      inputs: ["text", "image"]
+      outputs: ["text"]
+    tokenizer: "GPT"
+
+endpoints:
+  # Define pricing for each model-provider combination
+  - model: "my-model-v1"
+    provider: "my-provider"
+    provider_model_id: "my-model-v1"  # ID used in API calls
+    pricing:
+      # Pricing per 1M tokens (will be converted to per-token internally)
+      input_per_1m: 1.00
+      output_per_1m: 3.00
+      # Optional cache pricing
+      cache_hit_multiplier: 0.1   # 10% of input cost
+      cache_write_5m_multiplier: 1.25  # 125% of input cost
+    context_length: 128000
+    max_completion_tokens: 8192
+    ptb_enabled: true
+    supported_parameters:
+      - max_tokens
+      - temperature
+      - top_p
+      - stop
+      - stream
+      - tools
+      - tool_choice
+      - response_format
+
+dashboard:
+  # Web dashboard configuration
+  logo_url: "/assets/home/providers/my-provider.webp"
+  description: "Configure your My Provider API keys"
+  docs_url: "https://docs.helicone.ai/getting-started/integration-methods"
+  api_key_label: "My Provider API Key"
+  api_key_placeholder: "mp-..."
+  relevance_score: 40  # 1-100, higher = more prominent in the UI
